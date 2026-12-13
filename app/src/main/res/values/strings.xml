@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kontrol Volume</string>
+    <string name="panel_title">Pengatur Volume</string>
+    <string name="tile_label">Volume</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_system_slider">Buka Slider Sistem Android</string>
+
+    <string name="stream_media">Media</string>
+    <string name="stream_ring">Dering</string>
+    <string name="stream_notif">Notifikasi</string>
+    <string name="stream_alarm">Alarm</string>
+    <string name="stream_call">Panggilan</string>
+
+    <string name="mode_normal">Normal</string>
+    <string name="mode_vibrate">Getar</string>
+    <string name="mode_silent">Senyap</string>
+
+    <string name="setting_floating_ball">Aktifkan Bola Mengambang</string>
+    <string name="setting_instant_system">Mode instan (langsung slider sistem dari Tile/Bola)</string>
+
+    <string name="shortcut_system_short">Slider Sistem</string>
+    <string name="shortcut_system_long">Buka Slider Volume Sistem</string>
+
+    <string name="notif_channel_name">Bola Mengambang Volume</string>
+    <string name="notif_channel_desc">Menjaga tombol bola pengatur volume tetap aktif di layar</string>
+    <string name="notif_title">Bola Volume Aktif</string>
+    <string name="notif_text">Ketuk bola di layar untuk mengatur volume</string>
+    <string name="notif_action_stop">Nonaktifkan</string>
+
+    <string name="toast_ball_started">Bola mengambang aktif. Seret untuk memindahkan posisi.</string>
+    <string name="toast_overlay_denied">Izin tampil di atas aplikasi lain diperlukan untuk bola mengambang.</string>
+    <string name="toast_dnd_required">Aktifkan akses Jangan Ganggu untuk mode Senyap.</string>
+</resources>

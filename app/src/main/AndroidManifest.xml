@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Izin overlay untuk Bola Lintasan / Bola Mengambang -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Izin layanan latar depan agar bola mengambang tetap aktif -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- Izin notifikasi Android 13 (API 33) untuk layanan bola mengambang -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Izin akses kebijakan Jangan Ganggu (opsional, untuk mode Senyap total) -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher_volume"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_launcher_volume"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.VolumeQuickControl"
+        tools:targetApi="33">
+
+        <!-- Activity utama: Panel Volume mengambang.
+             Bisa ditambahkan langsung ke Baris Samping Cerdas (Smart Sidebar)
+             dan dipanggil dari Control Center maupun Bola Lintasan. -->
+        <activity
+            android:name=".VolumePanelActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.VolumeQuickControl.Overlay">
+            <layout
+                android:defaultHeight="460dp"
+                android:defaultWidth="340dp"
+                android:gravity="center"
+                android:minHeight="320dp"
+                android:minWidth="280dp" />
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- Activity pintasan instan: langsung tampilkan slider volume sistem Android 13 -->
+        <activity
+            android:name=".InstantSystemVolumeActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.VolumeQuickControl.Transparent" />
+
+        <!-- Quick Settings Tile untuk Control Center (Pusat Kontrol) Android 13 -->
+        <service
+            android:name=".VolumeTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_volume_tile"
+            android:label="@string/tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="false" />
+        </service>
+
+        <!-- Layanan Bola Lintasan / Bola Mengambang (Floating Volume Ball) -->
+        <service
+            android:name=".FloatingBallService"
+            android:exported="false" />
+
+    </application>
+</manifest>
